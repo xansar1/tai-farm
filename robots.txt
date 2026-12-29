@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xansar1.github.io/taifarm/sitemap.xml
