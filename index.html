@@ -156,6 +156,7 @@ nav .btn{padding:10px 14px;font-size:.85rem}
 .hero:after{background:linear-gradient(0deg,rgba(38,42,28,.94) 0%,rgba(38,42,28,.72) 50%,rgba(38,42,28,.2) 100%)}
 .rm .pr{flex-wrap:wrap;gap:2px 10px}.rm .pr .lb{white-space:nowrap;font-size:.9rem}.rm .pr .val{white-space:nowrap;font-size:1.35rem}
 .xg{font-size:.78rem}
+.mtabs{gap:6px}.mtabs button{padding:7px 11px;font-size:.78rem}
 }
 
 
@@ -169,6 +170,12 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.7}
 .dl.has .dh,.dl:focus-within .dh{display:none}
 .dl:not(.has) input[type=date]:not(:focus)::-webkit-datetime-edit{color:transparent}
 @supports (-webkit-touch-callout:none){input[type=date]{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232f3a1b' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:44px}}
+.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}.mtabs button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:8px 16px;font:600 .85rem Poppins,sans-serif;cursor:pointer}.mtabs button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.mp{display:none}.mp.on{display:block}
+.mo{border-bottom:2px dashed var(--sand);padding:12px 0}.mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mh span{color:var(--terra);font-weight:700;white-space:nowrap}.mh small{font-weight:500;color:var(--mut)}.mo p{color:var(--mut);font-size:.9rem;margin-top:4px}
+.menu small{display:block;color:var(--mut);font-weight:400;font-size:.78rem}
+.pl-h{font-family:'Playfair Display';font-size:1.6rem}.chip small{color:var(--mut);font-size:.78rem}
+@media(max-width:600px){.mtabs{gap:6px}.mtabs button{padding:7px 11px;font-size:.78rem}}
 </style></head>
 <body>
 <div class="demo">Website preview for TAI Farm Stay by Muhammed Ansar</div>
@@ -206,8 +213,8 @@ TAI Farm Stay</a><span style="display:flex;gap:22px;align-items:center;font-weig
 <section style="padding-top:0"><div class="wrap"><div class="food rv">
  <div class="ph"><img loading="lazy" src="images/f-biryani.jpg" alt="Biryani at TAI Farm Stay"><img loading="lazy" src="images/f-appam.jpg" alt="Appam with egg"><img loading="lazy" src="images/f-plate.jpg" alt="Home-cooked meal"><img loading="lazy" src="images/f-cake.jpg" alt="Home-baked cake"></div>
  <div class="tx"><span class="ey">From our kitchen</span><h2 class="h2">Food made with <em>love</em></h2><p style="color:var(--mut)">Home-style vegetarian and non-vegetarian meals, cooked fresh for every guest.</p>
-  <ul class="menu"><li>Breakfast <span>homely &amp; fresh</span></li><li>Lunch <span>veg / non-veg</span></li><li>Evening tea <span>with snacks</span></li><li>Dinner <span>on request</span></li></ul>
-  <p style="font-size:.8rem;color:var(--mut);margin-top:14px">Sample menu, to be confirmed by the hosts.</p></div>
+  <div class="mtabs" role="tablist"><button type="button" class="on" data-m="m0">Breakfast</button><button type="button" class="" data-m="m1">Lunch</button><button type="button" class="" data-m="m2">Dinner</button><button type="button" class="" data-m="m3">Starters</button></div><div class="mp on" id="m0"><div class="mo"><div class="mh"><b>Option 1</b><span>₹175 <small>/ head</small></span></div><p>Idly, Pongal, Chutney, Sambar</p></div><div class="mo"><div class="mh"><b>Option 2</b><span>₹180 <small>/ head</small></span></div><p>Poori, Potato masala</p></div><div class="mo"><div class="mh"><b>Option 3</b><span>₹160 <small>/ head</small></span></div><p>Kal dosa, Chutney (2 types)</p></div></div><div class="mp" id="m1"><div class="mo"><div class="mh"><b>Option 1</b><span>₹250 <small>/ head</small></span></div><p>Chicken biriyani, Boiled egg, Raitha</p></div><div class="mo"><div class="mh"><b>Option 2</b><span>₹225 <small>/ head</small></span></div><p>White rice, Rasam, Sambar / Dhal, Veg side dish, Chicken side dish, Appalam, Curd</p></div></div><div class="mp" id="m2"><div class="mo"><div class="mh"><b>Option 1</b><span>₹200 <small>/ head</small></span></div><p>Parotta, Chicken curry, Salad</p></div><div class="mo"><div class="mh"><b>Option 2</b><span>₹250 <small>/ head</small></span></div><p>Ghee rice, Pepper chicken, Salad</p></div></div><div class="mp" id="m3"><ul class="menu"><li><div>French fries<small>(per portion)</small></div><span>₹190</span></li><li>Chicken nuggets / popcorn<span>₹250</span></li><li>Egg burgee<span>₹175</span></li><li>Peanut masala<span>₹150</span></li><li>Omelette (single)<span>₹40</span></li><li><div>Barbecue chicken<small>(per kg, you cook it yourself)</small></div><span>₹1,000</span></li></ul></div>
+  <p style="font-size:.8rem;color:var(--mut);margin-top:14px">Please pre-order your meals when you book. Campfire available at ₹450.</p></div>
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -231,26 +238,27 @@ TAI Farm Stay</a><span style="display:flex;gap:22px;align-items:center;font-weig
  <div class="cxl rv"><div><span class="ey">Cancellation policy</span><h3>Plans changed? Here is how it works.</h3><p>Refunds are counted from your check-in date.</p></div>
   <div class="steps3"><div class="s3 g"><b>5+ days</b><span>before check-in</span><em>Full refund</em></div><div class="s3 y"><b>3 – 4 days</b><span>before check-in</span><em>50% refund</em></div><div class="s3 r"><b>2 days or less</b><span>before check-in</span><em>No refund</em></div></div></div>
  <div class="pol">
-  <div class="pc rv"><div class="num">01</div><h3>Check-in &amp; out</h3><ul><li>Check-in: 2:00 PM</li><li>Check-out: 11:00 AM</li><li>Early check-in on request</li></ul></div>
-  <div class="pc rv"><div class="num">02</div><h3>Booking &amp; payment</h3><ul><li>Advance to confirm booking</li><li>Balance payable at check-in</li><li>We confirm your booking before you pay</li></ul></div>
+  <div class="pc rv"><div class="num">01</div><h3>Check-in &amp; out</h3><ul><li>Check-in: 2:00 PM</li><li>Check-out: 11:00 AM</li><li>Early check-in &amp; late check-out on request</li></ul></div>
+  <div class="pc rv"><div class="num">02</div><h3>Booking &amp; payment</h3><ul><li>We confirm your booking first</li><li>50% advance to secure it</li><li>Balance payable on arrival</li></ul></div>
   <div class="pc rv"><div class="num">03</div><h3>Food</h3><ul><li>Veg &amp; non-veg home meals</li><li>Please pre-order meals</li><li>Special requests welcome</li></ul></div>
   <div class="pc rv"><div class="num">04</div><h3>ID &amp; guests</h3><ul><li>Valid ID required for all guests</li><li>Families &amp; groups welcome</li></ul></div>
   <div class="pc rv"><div class="num">05</div><h3>Respect nature</h3><ul><li>Please keep the farm clean</li></ul></div>
-  <div class="pc rv"><div class="num">06</div><h3>Pets &amp; extras</h3><ul><li>Parking available</li><li>Ask us about pets and bonfire</li></ul></div>
+  <div class="pc rv"><div class="num">06</div><h3>Extras</h3><ul><li>Parking available</li><li>Campfire: ₹450</li><li>Ask us about pets</li></ul></div>
  </div>
 </div></section>
 
 <section id="around" style="padding-top:0"><div class="wrap">
- <div class="center rv"><span class="ey">Location</span><h2 class="h2">Find us in <em>Attappadi</em></h2><p>Nearby places are sample text, to be confirmed by the hosts.</p></div>
+ <div class="center rv"><span class="ey">Location</span><h2 class="h2">Find us in <em>Attappadi</em></h2><p>Viewpoints, rivers and forests close to the farm. Local sightseeing and treks can be arranged.</p></div>
  <div class="nb">
   <div class="nl2 rv">
    <div class="np"><div><b>Nallasingha, Sholayur</b><small>Attappadi, Kerala 678581</small></div></div>
-   <div class="np"><div><b>From Coimbatore</b><small>Via Anaikatti, an easy drive</small></div></div>
-   <div class="np"><div><b>Attappadi hills</b><small>Views, walks and fresh air all around</small></div></div>
+   <div class="np"><div><b>Sightseeing &amp; treks</b><small>We can arrange local trips and treks for you</small></div></div>
+   <div class="np"><div><b>Campfire evenings</b><small>₹450 per campfire</small></div></div>
    <div class="np"><div><b>+91 91764 12323</b><small>Call or WhatsApp to book</small></div></div>
   </div>
   <div class="map rv"><img loading="lazy" src="images/location.jpg" alt="Hills around TAI Farm Stay, Attappadi"><a class="btn mapbtn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=TAI+FARM+STAY+Nallasingha+Sholayur+Attappadi">Open in Google Maps →</a></div>
  </div>
+ <div class="center rv" style="margin-top:40px"><h3 class="pl-h">Places to explore nearby</h3><div class="chips" style="margin-top:18px"><span class="chip">Nallasingha viewpoint</span><span class="chip">Narasimuku viewpoint</span><span class="chip">Siruvani riverside</span><span class="chip">Nilgiri Biosphere park</span><span class="chip">Silent Valley day safari <small>(book in advance)</small></span><span class="chip">Maranatty waterfalls <small>(seasonal)</small></span><span class="chip">Plantation day visit</span></div></div>
 </div></section>
 <section id="faq" style="padding-top:0"><div class="wrap"><div class="center rv"><span class="ey">FAQ</span><h2 class="h2">Questions about <em>TAI Farm Stay</em></h2></div><div class="faq"><details class="rv"><summary>Where is TAI Farm Stay?</summary><p>TAI Farm Stay is in Nallasingha, Sholayur, in Attappadi, Palakkad district, Kerala (PIN 678581), close to the Kerala–Tamil Nadu border.</p></details><details class="rv"><summary>How many cottages are there?</summary><p>There are two cottages, each priced separately. Both cottages can be booked together for families and groups.</p></details><details class="rv"><summary>Do you have AC rooms?</summary><p>Yes. Rates differ for AC and non-AC stays, and for weekdays and weekends.</p></details><details class="rv"><summary>Is food available at the farm stay?</summary><p>Yes. Home-style vegetarian and non-vegetarian meals are cooked fresh. Please pre-order your meals when you book.</p></details><details class="rv"><summary>Is it good for families?</summary><p>Yes. Families and groups are welcome, and guests often mention how calm and safe the place feels.</p></details><details class="rv"><summary>How do I book TAI Farm Stay?</summary><p>Send a booking request using the form on this page or on WhatsApp to +91 91764 12323. We check availability and confirm your booking first. Payment is made only after we confirm.</p></details><details class="rv"><summary>What are the check-in and check-out times?</summary><p>Check-in is from 2:00 PM and check-out is by 11:00 AM. Cancel 5 or more days before check-in for a full refund, 3 to 4 days before for a 50% refund. Cancellations 2 days or less before check-in are not refunded.</p></details></div></div></section>
 <section id="book" style="padding-top:0"><div class="wrap"><div class="bk rv">
@@ -273,7 +281,7 @@ const st={day:'wd',ac:'nac'},L={wd:'Weekday',we:'Weekend',nac:'Non-AC',ac:'AC'};
 function upd(){document.querySelectorAll('.rm[data-c]').forEach(r=>{const R=RATES[r.dataset.c][st.day];let a=st.ac,t=L[st.day]+' · '+L[a];if(R[a]==null){a='nac';t=L[st.day]+' · Non-AC only'}r.querySelector('.lb').textContent=t;r.querySelector('.val').innerHTML='₹ '+R[a]+' <small>/ night</small>'})}
 document.querySelectorAll('.tg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[g.dataset.k]=b.dataset.v;upd()}));
 document.querySelectorAll('.sl').forEach(s=>{const im=[...s.querySelectorAll('img')],d=s.querySelector('.dots');let i=0;im.forEach((_,k)=>{const e=document.createElement('i');if(!k)e.className='on';e.onclick=()=>go(k);d.appendChild(e)});function go(k){im[i].classList.remove('on');d.children[i].classList.remove('on');i=k;im[i].classList.add('on');d.children[i].classList.add('on')}setInterval(()=>go((i+1)%im.length),3500)});
-upd();document.querySelectorAll('.dl input').forEach(i=>{const f=()=>i.parentElement.classList.toggle('has',!!i.value);i.addEventListener('input',f);i.addEventListener('change',f);f()});document.getElementById('yr')&&(document.getElementById('yr').textContent=new Date().getFullYear());
+upd();document.querySelectorAll('.mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.mp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.m))});document.querySelectorAll('.dl input').forEach(i=>{const f=()=>i.parentElement.classList.toggle('has',!!i.value);i.addEventListener('input',f);i.addEventListener('change',f);f()});document.getElementById('yr')&&(document.getElementById('yr').textContent=new Date().getFullYear());
 const OPEN_FROM='2027-01-04';(function(){const t=new Date(),td=new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10),mn=td<OPEN_FROM?OPEN_FROM:td;if(td<OPEN_FROM)document.querySelectorAll('.fb').forEach(e=>e.hidden=false);const ci=document.getElementById('ci'),co=document.getElementById('co');ci.min=mn;co.min=mn;ci.addEventListener('change',()=>{if(ci.value){const d=new Date(ci.value);d.setDate(d.getDate()+1);co.min=d.toISOString().slice(0,10);if(co.value&&co.value<=ci.value){co.value='';co.parentElement.classList.remove('has')}}})})();
 function bk(e){e.preventDefault();const v=id=>document.getElementById(id).value;if(v('ci')<OPEN_FROM){alert('Sorry, we are fully booked until 3 January. Please choose 4 January or later.');return false}if(v('co')<=v('ci')){alert('Check-out must be after check-in.');return false}const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),rt=v('c').startsWith('Hornbill')?'Non-AC':v('a');open('https://wa.me/919176412323?text='+encodeURIComponent(`Hi! I'm ${v('n')}. BOOKING REQUEST for TAI Farm Stay (please confirm availability):\nCheck-in: ${fd(v('ci'))}\nCheck-out: ${fd(v('co'))}\nCottage: ${v('c')}, ${rt}\nGuests: ${v('g')}\nMeals: ${v('m')}\nI will pay only after you confirm.`),'_blank');return false}
 </script></body></html>
