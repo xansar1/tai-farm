@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://xansar1.github.io/tai-farm/sitemap.xml
+Sitemap: https://taifarmstay.com/sitemap.xml
