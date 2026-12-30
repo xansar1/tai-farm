@@ -135,6 +135,29 @@ footer{text-align:center;padding:50px 20px;color:var(--mut);font-size:.85rem}
 .wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;border:2px solid var(--ink);display:grid;place-items:center;z-index:50;box-shadow:4px 4px 0 var(--ink)}.wa svg{width:30px;fill:#fff}
 .rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 html.pdf .rv{opacity:1!important;transform:none!important}html.pdf .hero .in>*{animation:none}html.pdf .wa{display:none}html.pdf .hero{height:720px}
+
+@media(max-width:600px){
+section{padding:64px 0}
+.logo{font-size:1.15rem;gap:6px}.logo svg{width:34px;height:auto}
+nav .btn{padding:10px 14px;font-size:.85rem}
+.hero .in{top:auto;bottom:34px;transform:none;left:22px;right:22px}
+.hero h1{font-size:2.7rem}
+.hero p{margin:16px 0 22px;font-size:.98rem}
+.stk{width:84px;height:84px;right:16px;top:16px;font-size:.72rem}.stk b{font-size:1.45rem}
+.soar{width:68px;left:22px;right:auto;top:26px}
+.polar{height:560px}
+.p1{width:74%;height:260px}
+.p2{width:68%;height:240px;top:280px}
+.tl{grid-template-columns:1fr;gap:14px}.t{padding:20px 22px}
+.day{padding:40px 22px}
+.food .tx{padding:28px 22px}
+.cxl{padding:24px 20px}
+.bk{padding:26px 20px}
+.hero:after{background:linear-gradient(0deg,rgba(38,42,28,.94) 0%,rgba(38,42,28,.72) 50%,rgba(38,42,28,.2) 100%)}
+.rm .pr{flex-wrap:wrap;gap:2px 10px}.rm .pr .lb{white-space:nowrap;font-size:.9rem}.rm .pr .val{white-space:nowrap;font-size:1.35rem}
+.xg{font-size:.78rem}
+}
+
 </style></head>
 <body>
 <div class="demo">Website preview for TAI Farm Stay by Muhammed Ansar</div>
@@ -229,7 +252,7 @@ TAI Farm Stay</a><span style="display:flex;gap:22px;align-items:center;font-weig
   <button class="btn full" style="justify-content:center">Send booking request</button><p class="full rqn">This is a request, not a confirmed booking. Please do not pay until we confirm.</p>
  </form>
 </div></div></section>
-<footer>© 2027 TAI Farm Stay · Farmstay in Nallasingha, Sholayur, Attappadi, Palakkad, Kerala 678581 · +91 91764 12323 · <a href="https://www.instagram.com/taifarmstay/" style="color:var(--terra)">@taifarmstay</a></footer>
+<footer>© <span id="yr">2026</span> TAI Farm Stay · Farmstay in Nallasingha, Sholayur, Attappadi, Palakkad, Kerala 678581 · +91 91764 12323 · <a href="https://www.instagram.com/taifarmstay/" style="color:var(--terra)">@taifarmstay</a></footer>
 <a class="wa" href="https://wa.me/919176412323" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
@@ -239,7 +262,7 @@ const st={day:'wd',ac:'nac'},L={wd:'Weekday',we:'Weekend',nac:'Non-AC',ac:'AC'};
 function upd(){document.querySelectorAll('.rm[data-c]').forEach(r=>{const R=RATES[r.dataset.c][st.day];let a=st.ac,t=L[st.day]+' · '+L[a];if(R[a]==null){a='nac';t=L[st.day]+' · Non-AC only'}r.querySelector('.lb').textContent=t;r.querySelector('.val').innerHTML='₹ '+R[a]+' <small>/ night</small>'})}
 document.querySelectorAll('.tg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[g.dataset.k]=b.dataset.v;upd()}));
 document.querySelectorAll('.sl').forEach(s=>{const im=[...s.querySelectorAll('img')],d=s.querySelector('.dots');let i=0;im.forEach((_,k)=>{const e=document.createElement('i');if(!k)e.className='on';e.onclick=()=>go(k);d.appendChild(e)});function go(k){im[i].classList.remove('on');d.children[i].classList.remove('on');i=k;im[i].classList.add('on');d.children[i].classList.add('on')}setInterval(()=>go((i+1)%im.length),3500)});
-upd();
+upd();document.getElementById('yr')&&(document.getElementById('yr').textContent=new Date().getFullYear());
 const OPEN_FROM='2027-01-04';(function(){const t=new Date(),td=new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10),mn=td<OPEN_FROM?OPEN_FROM:td;if(td<OPEN_FROM)document.querySelectorAll('.fb').forEach(e=>e.hidden=false);const ci=document.getElementById('ci'),co=document.getElementById('co');ci.min=mn;co.min=mn;ci.addEventListener('change',()=>{if(ci.value){const d=new Date(ci.value);d.setDate(d.getDate()+1);co.min=d.toISOString().slice(0,10);if(co.value&&co.value<=ci.value)co.value=''}})})();
 function bk(e){e.preventDefault();const v=id=>document.getElementById(id).value;if(v('ci')<OPEN_FROM){alert('Sorry, we are fully booked until 3 January. Please choose 4 January or later.');return false}if(v('co')<=v('ci')){alert('Check-out must be after check-in.');return false}const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),rt=v('c').startsWith('Hornbill')?'Non-AC':v('a');open('https://wa.me/919176412323?text='+encodeURIComponent(`Hi! I'm ${v('n')}. BOOKING REQUEST for TAI Farm Stay (please confirm availability):\nCheck-in: ${fd(v('ci'))}\nCheck-out: ${fd(v('co'))}\nCottage: ${v('c')}, ${rt}\nGuests: ${v('g')}\nMeals: ${v('m')}\nI will pay only after you confirm.`),'_blank');return false}
 </script></body></html>
